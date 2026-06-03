@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/add.css">
+    <title>Document</title>
+</head>
+<body>
+    {% if msg %}
+
+<div class="popup">
+    <p>{{ msg }}</p>
+
+    <a href="/menu">
+        <button type="button">Back</button>
+    </a>
+</div>
+
+{% endif %}
+    <form action="/Add" method="post">
+        
+        <label>Amount</label>
+        <input type="number" name="amount">
+        <label>category</label>
+        <input type="text" name="category">
+        <label>Date</label>
+        <input type="date" name="date">
+        <label>Description</label>
+        <input type="text" name="description">
+        <button type="submit">Submit</button>
+        <a href="/menu">Back</a>
+    </form>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/cat.css">
+    <title>Category Total</title>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Expense Category Report</h1>
+
+        <table>
+
+            <tr>
+                <th>Category Type</th>
+                <th>Total Expense</th>
+            </tr>
+
+            {% for category,total in cate %}
+
+            <tr>
+                <td>{{ category }}</td>
+                <td>₹ {{ total }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

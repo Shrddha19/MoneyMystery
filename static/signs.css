@@ -1,0 +1,103 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Background */
+body {
+    height: 100vh;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Form */
+form {
+    width: 280px;
+    padding: 25px;
+    background: #050505;
+    border-radius: 8px;
+    border: 1px solid #111;
+    color: #fff;
+}
+
+/* Heading */
+h2 {
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+/* Input field */
+.field {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.field input {
+    width: 100%;
+    padding: 8px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #333;
+    color: white;
+    outline: none;
+}
+
+/* Label */
+.field label {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    font-size: 13px;
+    color: #666;
+    transition: 0.3s;
+}
+
+/* Floating */
+.field input:focus + label,
+.field input:valid + label {
+    top: -10px;
+    font-size: 11px;
+    color: #fff;
+}
+
+/* Underline highlight */
+.field input:focus {
+    border-bottom: 1px solid #fff;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 9px;
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+/* Hover */
+button:hover {
+    opacity: 0.85;
+}
+
+/* Link */
+a {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #fff;
+}

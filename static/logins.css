@@ -1,0 +1,115 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Background */
+body {
+    height: 100vh;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Wrapper glow */
+.wrapper {
+    padding: 2px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00f5ff, #8b5cf6);
+}
+
+/* Form */
+form {
+    background: #0a0a0a;
+    padding: 30px;
+    width: 300px;
+    border-radius: 12px;
+    color: white;
+}
+
+/* Heading */
+form h2 {
+    margin-bottom: 25px;
+}
+
+/* Input */
+.input-box {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid #222;
+    border-radius: 6px;
+    color: white;
+    outline: none;
+}
+
+/* Label */
+.input-box label {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #777;
+    font-size: 13px;
+    background: #0a0a0a;
+    padding: 0 5px;
+    transition: 0.3s;
+}
+
+/* Floating */
+.input-box input:focus + label,
+.input-box input:valid + label {
+    top: -8px;
+    font-size: 11px;
+    color: #00f5ff;
+}
+
+/* Neon focus */
+.input-box input:focus {
+    border-color: #00f5ff;
+    box-shadow: 0 0 8px #00f5ff;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #00f5ff, #8b5cf6);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Glow hover */
+button:hover {
+    box-shadow: 0 0 15px #00f5ff;
+}
+
+/* Link */
+a {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: #00f5ff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+h3{
+    color: hsl(0, 0%, 97%);
+}

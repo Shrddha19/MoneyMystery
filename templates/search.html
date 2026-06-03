@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Result</title>
+
+    <link rel="stylesheet" href="/static/search.css">
+</head>
+<body>
+
+    {% for i in finds %}
+    <div class="card">
+        <p><b>Category:</b> {{i.category}}</p>
+        <p><b>Amount:</b> {{i.amount}}</p>
+        <p><b>Description:</b> {{i.description}}</p>
+        <p><b>Date:</b> {{i.date}}</p>
+
+        <a href="/menu" class="back-btn">Back</a>
+    </div>
+    {% endfor %}
+
+</body>
+</html>

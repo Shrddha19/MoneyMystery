@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/view.css?v=2">
+    <title>Document</title>
+</head>
+<body>
+    {% for i in users %}
+
+<div class="expense-box">
+    <h2>₹ Amount: {{i.amount}}</h2>
+    <h3>Category: {{i.category}}</h3>
+    <h4>Description: {{i.description}}</h4>
+    <h5>Date: {{i.date}}</h5>
+    <form action="/edit/{{i.id}}">
+        <button type="submit">Edit</button>
+    </form>
+</div>
+
+{% endfor %}
+
+<a href="/menu">Back</a>
+</body>
+</html>

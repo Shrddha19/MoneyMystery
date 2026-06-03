@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/edit.css">
+    <title>Document</title>
+</head>
+<body>
+    {% if msg %}
+    <h3 class="success">{{msg}}</h3>
+    <a href="/menu">Back</a>
+{% endif %}
+
+<form action="/change/{{users.id}}" method="post">
+    <div class="expense-box">
+
+    <input type="number" name="amount" value="{{ users.amount }}">
+
+    <input type="text" name="category" value="{{ users.category }}">
+
+    <input type="date" name="date" value="{{ users.date }}">
+
+    <input type="text" name="description" value="{{ users.description }}">
+
+    <button type="submit">Update</button>
+     </div>
+    </form>
+
+
+
+</body>
+</html>

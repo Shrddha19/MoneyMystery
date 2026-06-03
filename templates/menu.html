@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/menus.css?v=4">
+    <title>Dashboard</title>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Expense Tracker</h2>
+        
+
+        <a href="/Add">➕ Add Expense</a>
+        <a href="/view">📊 View Expens</a>
+        <a href="/delete">🗑 Delete Expense</a>
+        <a href="/logout">🚪 Logout</a>
+    <form action="/setbudget" method="post">
+        <h4>Wallet Protection Limit</h4>
+        <input type="number" name="ranges"><br><br>
+        <button type="submit">Save</button>
+        <h4>Current Budget:${{budget}}</h4>
+    </form>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <h1>Welcome 👋</h1>
+        <p>Manage your expenses easily</p>
+        <h4 class="balance">Total Balance:  ${{balance}}</h4>
+        <a href="/category">Details</a>
+        
+         <form action="/search" method="get">
+
+    <input type="search"
+           id="search"
+           name="search"
+           required placeholder="search category or description">
+
+    <button type="submit">Search</button>
+
+</form>
+        
+
+        <div class="cards">
+            <a href="/Add" class="card add">
+                <h3>Add Expense</h3>
+                <p>Insert new expense details</p>
+            </a>
+
+            <a href="/view" class="card view">
+                <h3>View Expenses</h3>
+                <p>Check all your records</p>
+            </a>
+
+            <a href="/delete" class="card delete">
+                <h3>Delete Expense</h3>
+                <p>Remove unwanted data</p>
+            </a>
+        </div>
+    </div>
+
+</div>
+<!-- Bottom Information Section -->
+
+<div class="info-section">
+
+    <div class="info-card">
+        <h2>About Us</h2>
+        <p>
+            Expense Tracker is a personal finance management platform that helps users
+            track daily expenses, monitor spending habits, and manage budgets efficiently.
+            Our goal is to provide a simple and secure way to organize financial activities.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h2>Our Objective</h2>
+        <p>
+            We aim to simplify expense management by offering tools for expense tracking,
+            budget planning, spending analysis, and financial monitoring. The platform
+            helps users make informed financial decisions and improve money management.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h2>Future Goals</h2>
+        <ul>
+            <li>Interactive charts and analytics</li>
+            <li>Monthly expense reports</li>
+            <li>Expense export to Excel and PDF</li>
+            <li>Budget progress tracking</li>
+            <li>Savings goal management</li>
+            <li>Mobile responsive design</li>
+            <li>AI-powered financial insights</li>
+        </ul>
+    </div>
+
+    <div class="info-card">
+        <h2>Why Choose Expense Tracker?</h2>
+        <p>
+            Our platform provides a user-friendly experience with secure authentication,
+            budget monitoring, category-wise expense analysis, and real-time financial
+            tracking to help users stay financially organized.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h2>Contact Us</h2>
+        <p>Email: support@expensetracker.com</p>
+        <p>Phone: +91 XXXXX XXXXX</p>
+        <p>Location: India</p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/logins.css">
+    <title>Login</title>
+</head>
+<body>
+
+<div class="wrapper">
+
+    <form action="/login" method="post">
+        {%if msg%}
+        <h3>{{msg}}</h3>
+        {%endif%}
+        <h2>Welcome Back</h2>
+
+        <div class="input-box">
+            <input type="email" name="email" required>
+            <label>Email</label>
+        </div>
+
+        <div class="input-box">
+            <input type="password" name="password" required>
+            <label>Password</label>
+        </div>
+
+        <button type="submit">Login</button>
+        <a href="/sign">Create account</a>
+    </form>
+
+</div>
+
+</body>
+</html>

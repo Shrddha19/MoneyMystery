@@ -1,0 +1,107 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#000000,#1f1f1f,#3d3d3d);
+}
+
+form{
+    width: 380px;
+    padding: 35px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+label{
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+input{
+    padding: 12px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder{
+    color: #ddd;
+}
+
+input:focus{
+    border: 1px solid cyan;
+    box-shadow: 0px 0px 10px cyan;
+}
+
+button{
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: cyan;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.04);
+    background: white;
+}
+
+.popup{
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    width: 260px;
+    padding: 20px;
+    background: white;
+    border-left: 6px solid limegreen;
+    border-radius: 12px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.4);
+    animation: slide 0.5s ease;
+}
+
+.popup p{
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: black;
+}
+
+.popup button{
+    width: 100%;
+    background: black;
+    color: white;
+}
+
+@keyframes slide{
+    from{
+        transform: translateX(300px);
+        opacity: 0;
+    }
+
+    to{
+        transform: translateX(0px);
+        opacity: 1;
+    }
+}
