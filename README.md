@@ -9,7 +9,7 @@
 
 ## 🌟 Overview
 
-MoneyMystery is a modern Expense Tracking System built with **FastAPI**, **MySQL**, and **SQLAlchemy**.
+MoneyMystery is a modern Expense Tracking System built with **FastAPI**, **MySQL**, **SQLAlchemy**, and **JWT Authentication**.
 
 Whether it's daily coffee ☕, online shopping 🛍️, or surprise expenses 😅, MoneyMystery helps you track, manage, and understand where your money is going.
 
@@ -21,6 +21,8 @@ Whether it's daily coffee ☕, online shopping 🛍️, or surprise expenses �
 
 * User Registration & Login
 * Password Hashing
+* **JWT Authentication**
+* Protected Routes
 * Session Management
 
 💸 **Expense Management**
@@ -47,14 +49,15 @@ Whether it's daily coffee ☕, online shopping 🛍️, or surprise expenses �
 
 ## 🛠️ Tech Stack
 
-| Technology    | Usage         |
-| ------------- | ------------- |
-| 🐍 Python     | Backend       |
-| ⚡ FastAPI     | Web Framework |
-| 🗄️ MySQL     | Database      |
-| 🔗 SQLAlchemy | ORM           |
-| 🎨 HTML & CSS | Frontend      |
-| 📄 Jinja2     | Templates     |
+| Technology | Usage |
+|------------|-------|
+| 🐍 Python | Backend |
+| ⚡ FastAPI | Web Framework |
+| 🔐 JWT | Authentication |
+| 🗄️ MySQL | Database |
+| 🔗 SQLAlchemy | ORM |
+| 🎨 HTML & CSS | Frontend |
+| 📄 Jinja2 | Templates |
 
 ---
 
@@ -62,6 +65,10 @@ Whether it's daily coffee ☕, online shopping 🛍️, or surprise expenses �
 
 ```text
 MoneyMystery/
+│
+├── authes/
+│   ├── auth.py
+│   └── oauth.py
 │
 ├── database.py
 ├── main.py
@@ -134,7 +141,7 @@ MoneyMystery: "Case Solved!" 🕵️
 
 ## 👩‍💻 Developer
 
-### Shradha Nikam
+Shradha Nikam❤️
 
 **Python Backend Developer | FastAPI Enthusiast | Problem Solver**
 
