@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="/static/search.css">
 </head>
 <body>
+     {%if msg %}
+     <h3>{{msg}}</h3>
+     {%endif%}
 
     {% for i in finds %}
     <div class="card">

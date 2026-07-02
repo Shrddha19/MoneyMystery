@@ -1,12 +1,13 @@
 from fastapi import Request,Depends,APIRouter,Form,requests,responses
 from sqlalchemy import func
+from authes.oauth import verify
 from sqlalchemy.orm import Session
 from fastapi.templating import Jinja2Templates
 from module.cretable import data ,exp,limit
 from fastapi.responses import HTMLResponse,RedirectResponse
 from datetime import date
 from database import SessionLocal
-from starlette.middleware.sessions import SessionMiddleware
+from authes.auth import create
 from werkzeug.security import generate_password_hash,check_password_hash
 templates=Jinja2Templates(directory="templates")
 app=APIRouter()
@@ -51,13 +52,21 @@ def login(request:Request,email:str=Form(...),password:str=Form(...),db:Session=
         return templates.TemplateResponse(request,"login.html",{ "msg":"User not found"})
     if not check_password_hash(check.password,password):
         return templates.TemplateResponse(request,"login.html",{"msg":"Password Is Wrong"})
-    
-    request.session["user_id"]=check.Id
-    return RedirectResponse("/menu",status_code=303)      
+    if check:
+        token=create(data={
+        "ID":check.Id,
+        "email":check.email,
+          })
+        resp=RedirectResponse("/menu",status_code=303)
+        resp.set_cookie(key="tokens",
+                    value=token,
+                    httponly=True)
+        return resp 
+      
 @app.get("/menu", response_class=HTMLResponse)
-def menus(request:Request ,db:Session=Depends(getdb)):
+def menus(request:Request ,db:Session=Depends(getdb),user=Depends(verify)):
 
-    user_id = request.session.get("user_id")
+    user_id = user["ID"]
     if not user_id:
         return RedirectResponse("/login", status_code=303)
     
@@ -71,13 +80,12 @@ def menus(request:Request ,db:Session=Depends(getdb)):
     return templates.TemplateResponse(request,"menu.html",{"balance":total ,"budget":bud})
 
 @app.post("/setbudget" ,response_class=HTMLResponse)
-def set(request:Request ,ranges:int=Form(...),db:Session=Depends(getdb)):
-    user_id=request.session.get("user_id")
+def set(request:Request ,ranges:int=Form(...),db:Session=Depends(getdb),user=Depends(verify)):
+    user_id=user["ID"]
     check=db.query(limit).filter(limit.user_id==user_id).first()
-    print(check)
-    print(check.limits)
+  
     if check:
-        check.limits=ranges
+        check.limit=ranges
         
     else:
         sets=limit(
@@ -93,12 +101,11 @@ def set(request:Request ,ranges:int=Form(...),db:Session=Depends(getdb)):
 def search(
     request: Request,
     search: str = "",
-    db: Session = Depends(getdb)
+    db: Session = Depends(getdb),
+    user=Depends(verify)
 ):
 
-    
-
-    user_id = request.session.get("user_id")
+    user_id =user["ID"]
 
     finds = db.query(exp).filter(
         exp.user_id == user_id,
@@ -109,26 +116,26 @@ def search(
     return templates.TemplateResponse(
         request,
         "search.html",
-        {"finds": finds}
+        {"finds": finds,"msg":"NOt Found"}
     )
     
     
 @app.get("/category",response_class=HTMLResponse)
-def cate(request:Request,db:Session=Depends(getdb)):
-    user_id=request.session.get("user_id")
+def cate(request:Request,db:Session=Depends(getdb),user=Depends(verify)):
+    user_id=user["ID"]
     if user_id:
         catelogs=db.query(exp.category,func.sum(exp.amount)).filter(exp.user_id==user_id).group_by(exp.category).all()
         return templates.TemplateResponse(request,"category.html",{"cate":catelogs})
     
 @app.get("/Add",response_class=HTMLResponse)
-def add(request:Request):
-    user_id=request.session["user_id"]
+def add(request:Request,user=Depends(verify)):
+    user_id=user["ID"]
     if user_id:
       return templates.TemplateResponse(request,"add.html")
 
 @app.post("/Add",response_class=HTMLResponse)
-def adding(request:Request,amount:float=Form(...),category:str=Form(...),date:date=Form(...),description:str=Form(...),db:Session=Depends(getdb)):
-    user_id=request.session.get("user_id")
+def adding(request:Request,amount:float=Form(...),category:str=Form(...),date:date=Form(...),description:str=Form(...),db:Session=Depends(getdb),user=Depends(verify)):
+    user_id=user["ID"]
     all_amt=db.query(limit).filter(limit.user_id==user_id).first()
     total=db.query(func.sum(exp.amount)).filter(exp.user_id==user_id).scalar() or 0
     new_total=total+amount
@@ -143,11 +150,10 @@ def adding(request:Request,amount:float=Form(...),category:str=Form(...),date:da
     return templates.TemplateResponse(request,"add.html",{"msg":"Added Succesfully"})
     
     
-    
 
 @app.get("/view",response_class=HTMLResponse)
-def view(request:Request,db:Session=Depends(getdb)):
-    user_id=request.session.get("user_id")
+def view(request:Request,db:Session=Depends(getdb),user=Depends(verify)):
+    user_id=user["ID"]
     valid=db.query(exp).filter(exp.user_id==user_id).all()
     if valid:
         return templates.TemplateResponse(request,"view.html",{"users":valid})
@@ -155,8 +161,8 @@ def view(request:Request,db:Session=Depends(getdb)):
         return "not found"
      
 @app.get("/edit/{id}",response_class=HTMLResponse)
-def view(request:Request,id:int,db:Session=Depends(getdb)):
-    user_id=request.session.get("user_id")
+def view(request:Request,id:int,db:Session=Depends(getdb),user=Depends(verify)):
+    user_id=user["ID"]
     valid=db.query(exp).filter(exp.user_id==user_id).first()
     if valid:
         return templates.TemplateResponse(request,"edit.html",{"users":valid})
@@ -164,8 +170,8 @@ def view(request:Request,id:int,db:Session=Depends(getdb)):
         return "not found"
 
 @app.post("/change/{id}",response_class=HTMLResponse)
-def editt(request:Request, amount:float=Form(...),category:str=Form(...),date:date=Form(...),description:str=Form(...),db:Session=Depends(getdb))  :
-    user_id=request.session.get("user_id")
+def editt(request:Request, amount:float=Form(...),category:str=Form(...),date:date=Form(...),description:str=Form(...),db:Session=Depends(getdb),user=Depends(verify))  :
+    user_id=user["ID"]
     edii=db.query(exp).filter(exp.user_id==user_id).first()   
     if edii:
         edii.amount=amount
@@ -187,8 +193,8 @@ def editt(request:Request, amount:float=Form(...),category:str=Form(...),date:da
         
         
 @app.get("/delete",response_class=HTMLResponse)
-def dele(request:Request,db:Session=Depends(getdb))  :
-    user_id=request.session.get("user_id")
+def dele(request:Request,db:Session=Depends(getdb),user=Depends(verify))  :
+    user_id=user["ID"]
     validate=db.query(exp).filter(exp.user_id==user_id).all()
     if validate:
         return templates.TemplateResponse(request,"delete.html",{"users":validate})
@@ -196,8 +202,8 @@ def dele(request:Request,db:Session=Depends(getdb))  :
         return "Not Found"
             
 @app.post("/Remove",response_class=HTMLResponse)
-def rem(request:Request,db:Session=Depends(getdb)):
-    user_id=request.session.get("user_id")
+def rem(request:Request,db:Session=Depends(getdb),user=Depends(verify)):
+    user_id=user["ID"]
     delete=db.query(exp).filter(exp.user_id==user_id).first()
     if delete:
        db.delete(delete)
